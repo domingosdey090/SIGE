@@ -1,0 +1,99 @@
+/* Reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+body{
+	font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(120deg,#0f172a 0%, #0b1220 50%, #071226 100%);
+	color:#e6eef8;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	min-height:100vh;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:2rem;
+	background-size:400% 400%;
+	animation:gradientShift 12s ease-in-out infinite;
+}
+
+main{width:100%;max-width:420px}
+
+/* Card do formulário */
+main > form{
+	background:rgba(255,255,255,0.04);
+	border-radius:14px;
+	padding:28px 28px;
+	box-shadow:0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+	backdrop-filter: blur(6px);
+	border:1px solid rgba(255,255,255,0.04);
+	animation:slideIn 600ms cubic-bezier(.2,.9,.3,1) both;
+}
+
+main > form > *{margin-bottom:14px}
+
+/* Texto dos rótulos inline */
+main > form{font-size:0.95rem}
+main > form label, main > form a{color:rgba(230,238,248,0.85)}
+
+/* Inputs */
+.form-control{
+	width:100%;
+	display:block;
+	padding:12px 10px;
+	margin-top:6px;
+	background:transparent;
+	border:0;
+	border-bottom:2px solid rgba(230,238,248,0.08);
+	color:inherit;
+	transition:all 220ms ease;
+	outline:none;
+	font-size:0.98rem;
+}
+.form-control::placeholder{color:rgba(230,238,248,0.35)}
+.form-control:focus{
+	border-bottom-color:#60a5fa;
+	box-shadow:0 6px 18px rgba(32,74,213,0.08);
+	transform:translateY(-2px);
+}
+
+/* Botão */
+.btn{
+	display:inline-block;
+	cursor:pointer;
+	padding:10px 14px;
+	border-radius:10px;
+	border:0;
+	font-weight:600;
+	transition:transform 160ms ease, box-shadow 160ms ease, background 200ms;
+}
+.btn-success{background:linear-gradient(90deg,#10b981,#059669);color:white}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,185,129,0.16)}
+.btn:active{transform:translateY(0)}
+
+/* Link */
+main > form a{font-size:0.87rem;color:rgba(96,165,250,0.95);text-decoration:none}
+main > form a:hover{text-decoration:underline;opacity:0.95}
+
+/* Mensagem de erro */
+main p{color:#ffd6d6;background:rgba(255,20,20,0.04);padding:8px;border-radius:8px;border:1px solid rgba(255,20,20,0.08)}
+
+/* Animações */
+@keyframes gradientShift{
+	0%{background-position:0% 50%}
+	50%{background-position:100% 50%}
+	100%{background-position:0% 50%}
+}
+@keyframes slideIn{
+	from{opacity:0;transform:translateY(18px) scale(.995)}
+	to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Responsividade */
+@media (max-width:420px){
+	main > form{padding:20px;margin:0 8px}
+}
+
+/* Pequena animação nos placeholders/labels quando o input tem valor (progressive enhancement) */
+.form-control:placeholder-shown + .field-hint{opacity:0}
+

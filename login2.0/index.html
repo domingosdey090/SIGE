@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Página Principal</title>
+</head>
+<body>
+        <!-- Loader overlay -->
+        <div id="page-loader" class="loader-overlay">
+            <div class="loader">
+                <svg viewBox="0 0 50 50" class="spinner" aria-hidden="true">
+                    <circle cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+                </svg>
+                <div class="loader-text">Carregando...</div>
+            </div>
+        </div>
+
+        <main class="hero">
+            <h1>Seja Bem-Vindo</h1>
+            <p class="lead">Acesse seus dados</p>
+            <a class="cta" href="admin/login.php">Iniciar Sessão</a>
+        </main>
+
+        <script>
+            // Remover loader após o carregamento (suave)
+            window.addEventListener('load', function(){
+                const loader = document.getElementById('page-loader');
+                if(!loader) return;
+                loader.classList.add('loaded');
+                setTimeout(()=> loader.remove(), 600);
+            });
+        </script>
+</body>
+</html>
